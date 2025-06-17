@@ -1,0 +1,25 @@
+import React, { Suspense } from 'react'
+import Banner from './Banner'
+import NearlyExpiryItems from './NearlyExpiryItems'
+import ExpiredFoodSection from './ExpiredFoodSection'
+import WasteStatisticsSection from './WasteStatisticsSection'
+import RecipeSuggestionsSection from './RecipeSuggestionsSection'
+
+const Home = () => {
+  const foodsPromise = fetch('http://localhost:3000/foods').then((res) =>
+    res.json()
+  )
+  return (
+    <div>
+      <Banner />
+      <Suspense fallback={'loading ..........'}>
+        <NearlyExpiryItems foodsPromise={foodsPromise} />
+      </Suspense>
+      {/* <ExpiredFoodSection /> */}
+      <WasteStatisticsSection />
+      <RecipeSuggestionsSection />
+    </div>
+  )
+}
+
+export default Home
