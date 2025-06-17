@@ -122,7 +122,7 @@ const AddFoodPage = () => {
       };
 
       // API call to your backend
-      const response = await fetch('http://localhost:3000/foods', {
+      const response = await fetch('https://food-expiry.vercel.app/foods', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -167,7 +167,7 @@ const AddFoodPage = () => {
       }
 
     } catch (error) {
-      console.error('Error adding food:', error);
+      // console.error('Error adding food:', error);
       
       // Show error sweet alert
       Swal.fire({

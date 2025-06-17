@@ -1,5 +1,5 @@
 export const mynotesPromise = (email, accessToken) => {
-  return fetch(`http://localhost:3000/notes?email=${email}`, {
+  return fetch(`https://food-expiry.vercel.app/notes?email=${email}`, {
     headers: {
       authorization: `Bearer ${accessToken}`,
     },

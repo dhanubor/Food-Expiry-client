@@ -52,7 +52,7 @@ const Login = () => {
       toast.success('Login successful! Welcome back!')
       navigate(from)
     } catch (error) {
-      console.error('Login error:', error)
+      // console.error('Login error:', error)
 
       // Handle different Firebase auth errors
       let errorMessage = 'Login failed. Please try again.'

@@ -12,9 +12,9 @@ const MyNotes = () => {
       try {
         if (user) {
           const token = await user.getIdToken()
-          console.log(token)
+          // console.log(token)
           const res = await fetch(
-            `http://localhost:3000/notes?email=${user.email}`,
+            `https://food-expiry.vercel.app/notes?email=${user.email}`,
             {
               headers: {
                 authorization: `Bearer ${token}`,
@@ -25,7 +25,7 @@ const MyNotes = () => {
           setNotes(data)
         }
       } catch (error) {
-        console.error('Error fetching notes:', error)
+        // console.error('Error fetching notes:', error)
       } finally {
         setLoading(false)
       }

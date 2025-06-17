@@ -29,12 +29,12 @@ export const router = createBrowserRouter([
           </PrivateRoutes>
         ),
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/foods/${params.id}`),
+          fetch(`https://food-expiry.vercel.app/foods/${params.id}`),
       },
       {
         path: '/fridge',
         Component: FridgePage,
-        loader: () => fetch(`http://localhost:3000/foods`),
+        loader: () => fetch(`https://food-expiry.vercel.app/foods`),
       },
       {
         path: '/add-food',

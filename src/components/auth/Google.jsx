@@ -10,11 +10,11 @@ const Google = ({from}) => {
   const handdleGoogle = () => {
     Googlesine()
       .then((result) => {
-        console.log('Google login success:', result)
+        // console.log('Google login success:', result)
         navigate(from || '/')
       })
       .catch((error) => {
-        console.error('Google login error:', error)
+        // console.error('Google login error:', error)
       })
   }
   return (

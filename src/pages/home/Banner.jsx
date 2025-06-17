@@ -160,7 +160,7 @@ const Banner = () => {
   }
 
   return (
-    <div className='relative w-full h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden rounded-2xl shadow-2xl mx-4 my-8'>
+    <div className='relative w-full h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden rounded-2xl shadow-2xl  my-8'>
       {/* Background with parallax effect */}
       <motion.div
         className='absolute inset-0'

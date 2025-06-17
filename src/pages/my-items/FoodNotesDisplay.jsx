@@ -38,7 +38,7 @@ const FoodNotesDisplay = () => {
         const token = await user.getIdToken()
 
         const response = await fetch(
-          `http://localhost:3000/foods/${foodId}/notes`,
+          `https://food-expiry.vercel.app/foods/${foodId}/notes`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -77,7 +77,7 @@ const FoodNotesDisplay = () => {
       const token = await user.getIdToken()
 
       const response = await fetch(
-        `http://localhost:3000/foods/${foodId}/notes/${noteId}`,
+        `https://food-expiry.vercel.app/foods/${foodId}/notes/${noteId}`,
         {
           method: 'DELETE',
           headers: {
@@ -99,7 +99,7 @@ const FoodNotesDisplay = () => {
 
       alert('Note deleted successfully!')
     } catch (err) {
-      console.error('Error deleting note:', err)
+      // console.error('Error deleting note:', err)
       alert('Failed to delete note. Please try again.')
     } finally {
       setDeletingNoteId(null)

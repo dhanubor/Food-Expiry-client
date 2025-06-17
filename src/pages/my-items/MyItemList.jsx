@@ -28,12 +28,15 @@ const MyItemList = ({ food, onUpdate, onDelete }) => {
 
     if (result.isConfirmed) {
       try {
-        const response = await fetch(`http://localhost:3000/foods/${id}`, {
-          method: 'DELETE',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        })
+        const response = await fetch(
+          `https://food-expiry.vercel.app/foods/${id}`,
+          {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+          }
+        )
 
         if (response.ok) {
           onDelete(id)
@@ -56,7 +59,7 @@ const MyItemList = ({ food, onUpdate, onDelete }) => {
           })
         }
       } catch (error) {
-        console.error('Error deleting food:', error)
+        // console.error('Error deleting food:', error)
 
         // Network error alert
         Swal.fire({
@@ -76,26 +79,22 @@ const MyItemList = ({ food, onUpdate, onDelete }) => {
         userEmail: food.userEmail,
       }
 
-      const response = await fetch(`http://localhost:3000/foods/${food._id}`, {
+      fetch(`https://food-expiry.vercel.app/foods/${food._id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(updatePayload),
       })
-
-      if (response.ok) {
-        const updatedFood = await response.json()
-        onUpdate(updatedFood)
-        setIsEditing(false)
-        alert('Food item updated successfully!')
-      } else {
-        const errorData = await response.json()
-        alert(`Failed to update: ${errorData.error || 'Unknown error'}`)
-      }
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.modifiedCount>0) {
+            alert('update successfully') 
+          }
+        })
     } catch (error) {
-      console.error('Error updating food:', error)
-      alert('Error updating food item')
+      // console.error('Error updating food:', error)
+      
     }
   }
 

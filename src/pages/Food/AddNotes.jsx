@@ -36,7 +36,7 @@ const AddNotes = () => {
 
     try {
       const res = await axios.post(
-        'http://localhost:3000/notes',
+        'https://food-expiry.vercel.app/notes',
         noteApplication
       )
 
@@ -55,7 +55,7 @@ const AddNotes = () => {
         navigate('/myNotes')
       }
     } catch (error) {
-      console.error(error)
+      // console.error(error)
       Swal.fire({
         icon: 'error',
         title: 'Something went wrong!',

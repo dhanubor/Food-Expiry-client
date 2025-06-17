@@ -78,7 +78,7 @@ const Register = () => {
     try {
       // Create user
       const result = await createUser(email, password)
-      console.log(result)
+      // console.log(result)
 
       // Update profile with name and photo
       if (updateUserProfile) {

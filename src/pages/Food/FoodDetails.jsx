@@ -83,7 +83,7 @@ const FoodDetails = () => {
     try {
       const token = await user.getIdToken()
       const response = await fetch(
-        `http://localhost:3000/foods/${food._id}/notes`,
+        `https://food-expiry.vercel.app/foods/${food._id}/notes`,
         {
           method: 'POST',
           headers: {
@@ -107,7 +107,7 @@ const FoodDetails = () => {
         throw new Error('Failed to add note')
       }
     } catch (error) {
-      console.error('Error adding note:', error)
+      // console.error('Error adding note:', error)
       alert('Failed to add note. Please try again.')
     } finally {
       setIsSubmitting(false)
@@ -266,7 +266,7 @@ const FoodDetails = () => {
                       ? 'Write your note here...'
                       : 'You can only add notes to your own food items'
                   }
-                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none ${
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none ${
                     !canAddNote ? 'bg-gray-100 cursor-not-allowed' : ''
                   }`}
                 />

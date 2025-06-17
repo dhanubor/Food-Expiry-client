@@ -6,7 +6,7 @@ import WasteStatisticsSection from './WasteStatisticsSection'
 import RecipeSuggestionsSection from './RecipeSuggestionsSection'
 
 const Home = () => {
-  const foodsPromise = fetch('http://localhost:3000/foods').then((res) =>
+  const foodsPromise = fetch('https://food-expiry.vercel.app/foods').then((res) =>
     res.json()
   )
   return (
