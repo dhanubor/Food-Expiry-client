@@ -1,12 +1,29 @@
-# React + Vite
+# 🥫 Food Expiry Tracker - Server
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the **server-side (backend)** application for the **Food Expiry Tracker** web platform. It is built using **Node.js** and **Express**, and connects to a **MongoDB** database. The server handles API requests related to food items, user authentication, and food expiration logic.
 
-Currently, two official plugins are available:
+> 🔗 **Live Client:** [https://foodexpirytracker-b19c4.web.app/](https://foodexpirytracker-b19c4.web.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## 🚀 Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Add, Update, and Delete food items
+- Track expired and nearly-expired food (within 5 days)
+- Secure API with Firebase token verification
+- MongoDB database for storing food data
+- Proper error handling and validation
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas
+- **Authentication:** Firebase Admin SDK
+- **Deployment:** Render / Railway / Other Node hosting service
+
+---
+
+## 📁 Project Structure
+
