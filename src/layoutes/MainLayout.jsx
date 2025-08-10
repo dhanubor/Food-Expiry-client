@@ -6,9 +6,11 @@ import Footer from '../components/common/Footer'
 const MainLayout = () => {
   return (
     <div>
-      <Navber/>
-      <Outlet/>
-      <Footer/>
+      <Navber />
+      <main className='min-h-screen'>
+        <Outlet />
+      </main>
+      <Footer />
     </div>
   )
 }

@@ -25,7 +25,7 @@ const MyItems = () => {
           setFoods(data)
         }
       } catch (error) {
-        // console.error('Error fetching foods:', error)
+        console.error('Error fetching foods:', error)
       } finally {
         setLoading(false)
       }

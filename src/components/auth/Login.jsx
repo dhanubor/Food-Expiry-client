@@ -6,6 +6,7 @@ import Google from './Google'
 import { useLocation, useNavigate, Link } from 'react-router'
 import { toast } from 'react-hot-toast'
 import { Eye, EyeOff, Mail, Lock, LogIn } from 'lucide-react'
+import Logo from '../common/Logo'
 
 const Login = () => {
   const { loginUser } = useContext(AuthContext)
@@ -77,8 +78,11 @@ const Login = () => {
   }
 
   return (
-    <div className='min-h-screen bg-gradient-to-br from-blue-50 via-green-50 to-purple-50 py-12 px-4 sm:px-6 lg:px-8'>
+    <div className='min-h-screen bg-gradient-to-br from-blue-50 via-green-50 to-purple-50 py-12 px-4 sm:px-6 lg:px-8 text-black'>
       <div className='max-w-6xl mx-auto'>
+        <div className='text-center'>
+          <Logo />
+        </div>
         <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 items-center'>
           {/* Left Side - Animation */}
           <div className='hidden lg:flex flex-col items-center justify-center space-y-6'>
@@ -234,7 +238,9 @@ const Login = () => {
                 </div>
 
                 {/* Google Sign In */}
-                <Google from={from} />
+                <div className='text-center'>
+                  <Google from={from} />
+                </div>
 
                 {/* Register Link */}
                 <div className='text-center'>

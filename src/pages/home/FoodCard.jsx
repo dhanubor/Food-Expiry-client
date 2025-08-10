@@ -1,18 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router'
-import { Clock, Calendar, Package, ArrowRight, Eye } from 'lucide-react'
+import { ArrowRight, Eye } from 'lucide-react'
 
 const FoodCard = ({ food }) => {
-  const {
-    foodTitle,
-    foodImage,
-    category,
-    quantity,
-    expiryDate,
-    description,
-    addedDate,
-    _id,
-  } = food
+  const { foodTitle, foodImage, category, expiryDate, description, _id } = food
 
   // Calculate days until expiry
   const today = new Date()
@@ -25,24 +16,15 @@ const FoodCard = ({ food }) => {
       return {
         text: 'Expired',
         color: 'bg-gradient-to-r from-red-500 to-red-600 text-white',
-        textColor: 'text-red-600',
-        bgColor: 'bg-red-50',
-        borderColor: 'border-red-200',
       }
     if (daysUntilExpiry <= 3)
       return {
         text: 'Expires Soon',
         color: 'bg-gradient-to-r from-orange-500 to-orange-600 text-white',
-        textColor: 'text-orange-600',
-        bgColor: 'bg-orange-50',
-        borderColor: 'border-orange-200',
       }
     return {
       text: 'Fresh',
       color: 'bg-gradient-to-r from-green-500 to-green-600 text-white',
-      textColor: 'text-green-600',
-      bgColor: 'bg-green-50',
-      borderColor: 'border-green-200',
     }
   }
 
@@ -68,10 +50,8 @@ const FoodCard = ({ food }) => {
         <img
           src={foodImage}
           alt={foodTitle}
-          className='w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110'
+          className='w-full h-40 object-cover transition-transform duration-700 group-hover:scale-110'
         />
-
-        {/* Gradient Overlay */}
         <div className='absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
 
         {/* Expiry Status Badge */}
@@ -93,75 +73,17 @@ const FoodCard = ({ food }) => {
 
       {/* Card Content */}
       <div className='p-6'>
-        {/* Title */}
-        <h3 className='text-xl font-bold text-gray-900 mb-2 line-clamp-1 group-hover:text-blue-600 transition-colors duration-300'>
+        <h3 className='text-xl font-bold text-gray-900 mb-2 line-clamp-1 group-hover:text-green-600 transition-colors duration-300'>
           {foodTitle}
         </h3>
 
-        {/* Description */}
         <p className='text-gray-600 text-sm mb-4 line-clamp-2 leading-relaxed'>
           {description}
         </p>
 
-        {/* Details Grid */}
-        <div className='space-y-3 mb-6'>
-          {/* Quantity */}
-          <div className='flex items-center justify-between'>
-            <div className='flex items-center gap-2'>
-              <Package className='w-4 h-4 text-blue-500' />
-              <span className='text-sm text-gray-500'>Quantity</span>
-            </div>
-            <span className='font-semibold text-gray-900'>{quantity}</span>
-          </div>
-
-          {/* Expiry Date */}
-          <div className='flex items-center justify-between'>
-            <div className='flex items-center gap-2'>
-              <Clock className='w-4 h-4 text-orange-500' />
-              <span className='text-sm text-gray-500'>Expires</span>
-            </div>
-            <span className='font-semibold text-gray-900'>
-              {new Date(expiryDate).toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-              })}
-            </span>
-          </div>
-
-          {/* Added Date */}
-          <div className='flex items-center justify-between'>
-            <div className='flex items-center gap-2'>
-              <Calendar className='w-4 h-4 text-green-500' />
-              <span className='text-sm text-gray-500'>Added</span>
-            </div>
-            <span className='font-semibold text-gray-900'>
-              {new Date(addedDate).toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-              })}
-            </span>
-          </div>
-        </div>
-
-        {/* Days until expiry with enhanced styling */}
-        <div
-          className={`mb-6 p-4 rounded-xl ${expiryStatus.bgColor} ${expiryStatus.borderColor} border-2`}
-        >
-          <div className='text-center'>
-            <p className={`text-sm font-bold ${expiryStatus.textColor}`}>
-              {daysUntilExpiry < 0
-                ? `Expired ${Math.abs(daysUntilExpiry)} days ago`
-                : daysUntilExpiry === 0
-                ? 'Expires Today!'
-                : `${daysUntilExpiry} days remaining`}
-            </p>
-          </div>
-        </div>
-
         {/* Action Button */}
         <Link to={`/food/${_id}`} className='block'>
-          <button className='w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 group'>
+          <button className='w-full bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 group'>
             <Eye className='w-4 h-4' />
             <span>See Details</span>
             <ArrowRight className='w-4 h-4 transition-transform duration-300 group-hover:translate-x-1' />
@@ -169,8 +91,8 @@ const FoodCard = ({ food }) => {
         </Link>
       </div>
 
-      {/* Subtle glow effect */}
-      <div className='absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-400/5 to-purple-400/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none'></div>
+      {/* Glow effect */}
+      <div className='absolute inset-0 rounded-2xl bg-gradient-to-r from-green-400/5 to-green-400/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none'></div>
     </div>
   )
 }

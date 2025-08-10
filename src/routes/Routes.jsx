@@ -11,6 +11,15 @@ import PrivateRoutes from './PrivateRoutes'
 import AddNotes from '../pages/Food/AddNotes'
 import MyNotes from '../pages/my-items/MyNotes'
 import FoodNotesDisplay from '../pages/Food/FoodDetails'
+import Contact from '../pages/Contact/Contact'
+import About from '../pages/About/About'
+import Settings from '../pages/Settings/Settings'
+import Statistics from '../pages/Statistics/Statistics'
+import Recipes from '../pages/Recipes/Recipes'
+import Shopping from '../pages/Shopping/Shopping'
+import Expiring from '../pages/expiring/Expiring'
+import Expired from '../pages/Expired/Expired'
+import Pricing from '../pages/Pricing/Pricing'
 
 export const router = createBrowserRouter([
   {
@@ -20,6 +29,18 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
+      },
+      {
+        path: 'contact',
+        Component: Contact,
+      },
+      {
+        path: 'about',
+        Component: About,
+      },
+      {
+        path: 'pricing',
+        Component: Pricing,
       },
       {
         path: '/food/:id',
@@ -37,6 +58,16 @@ export const router = createBrowserRouter([
         loader: () => fetch(`https://food-expiry.vercel.app/foods`),
       },
       {
+        path: '/expiring',
+        Component: Expiring,
+        loader: () => fetch(`http://localhost:3000/foods/soon-expiring`),
+      },
+      {
+        path: '/expired',
+        Component: Expired,
+        loader: () => fetch(`http://localhost:3000/foods/expired-foods`),
+      },
+      {
         path: '/add-food',
         element: (
           <PrivateRoutes>
@@ -45,7 +76,39 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: '/my-items',
+        path: '/stats',
+        element: (
+          <PrivateRoutes>
+            <Statistics />
+          </PrivateRoutes>
+        ),
+      },
+      {
+        path: '/recipes',
+        element: (
+          <PrivateRoutes>
+            <Recipes />
+          </PrivateRoutes>
+        ),
+      },
+      {
+        path: '/shopping',
+        element: (
+          <PrivateRoutes>
+            <Shopping />
+          </PrivateRoutes>
+        ),
+      },
+      {
+        path: '/settings',
+        element: (
+          <PrivateRoutes>
+            <Settings />
+          </PrivateRoutes>
+        ),
+      },
+      {
+        path: '/foods',
         element: (
           <PrivateRoutes>
             <MyItems />
